@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Ανάθεση Διπλωματικών</title>
+<link rel="stylesheet" href="anathesiCSS.css">
+<script src="anathesiJS.js" defer></script>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <!-- Left side: menu button -->
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">
+    &#9776;
+  </button>
+
+  <!-- Right side: profile dropdown -->
+  <div class="profile-container" id="profile-menu">
+    <img src="../../Eikones kai icons/profile_icon.jpg" alt="Profile" class="profile-pic">
+    <ul class="dropdown" id="dropdown-menu">
+      <li>
+        <a href="../../login/login.html">
+          <img src="../../Eikones kai icons/logout_icon.png" alt="Logout" class="menu-icon">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Sidebar navbar -->
+<nav class="navbar">
+    <ul>
+        <li><a href="../teacher.html" class="active">Αρχική</a></li>
+        <li><a href="../Upload/Upload.html">Προβολή και Δημιουργία θεμάτων προς ανάθεση</a></li>
+        <li><a href="../anathesi/anathesi.html">Αρχική ανάθεση θέματος σε φοιτητή</a></li>
+        <li><a href="../displayD/displayD.html">Προβολή λίστας διπλωματικών</a></li>
+        <li><a href="../displayTr/displayTr.html">Προβολή προσκλήσεων συμμετοχής σε τριμελή</a></li>
+        <li><a href="../statistics/statistics.html">Προβολή στατιστικών</a></li>
+    </ul>
+</nav>
+
+
+<h1>Ανάθεση Διπλωματικών</h1>
+
+<!-- Search Student -->
+<label for="searchFoititis">Αναζήτηση Φοιτητή (AM ή Όνομα/Επώνυμο):</label>
+<input type="text" id="searchFoititis" placeholder="Π.χ. 1 ή Αλέξανδρος Παππάς">
+<button class="search-btn" onclick="searchFoititis()">Αναζήτηση</button>
+
+<!-- Search Results -->
+<div id="foititisResults"></div>
+
+<!-- Hidden input storing selected student AM -->
+<input type="hidden" id="selectedFoititisAM">
+
+<!-- Overlay -->
+<div id="overlay"></div>
+
+<!-- Diplomas Popup -->
+<div id="diplomasPopup" style="display:none;">
+    <h2>Επιλέξτε Διπλωματική</h2>
+    <table border="1" id="diplomasTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>PDF</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <button class="close-btn" onclick="closeDiplomasPopup()">Κλείσιμο</button>
+</div>
+
+
+<!-- Return Button -->
+<div class="return-container">
+    <button class="btn-return" onclick="window.location.href='../teacher.html'">
+        Επιστροφή στην Αρχική
+    </button>
+</div>
+
+</body>
+</html>
+

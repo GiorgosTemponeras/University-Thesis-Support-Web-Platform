@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Προσκλήσεις & Θέματα</title>
+  <link rel="stylesheet" href="displayTrCss.css">
+  <script src="displayTrJS.js" defer></script>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <!-- Left side: menu button -->
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">
+    &#9776;
+  </button>
+
+  <!-- Right side: profile dropdown -->
+  <div class="profile-container" id="profile-menu">
+    <img src="../../Eikones kai icons/profile_icon.jpg" alt="Profile" class="profile-pic">
+    <ul class="dropdown" id="dropdown-menu">
+      <li>
+        <a href="../../login/login.html">
+          <img src="../../Eikones kai icons/logout_icon.png" alt="Logout" class="menu-icon">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Sidebar navbar -->
+<nav class="navbar">
+    <ul>
+        <li><a href="../teacher.html" class="active">Αρχική</a></li>
+        <li><a href="../Upload/Upload.html">Προβολή και Δημιουργία θεμάτων προς ανάθεση</a></li>
+        <li><a href="../anathesi/anathesi.html">Αρχική ανάθεση θέματος σε φοιτητή</a></li>
+        <li><a href="../displayD/displayD.html">Προβολή λίστας διπλωματικών</a></li>
+        <li><a href="../displayTr/displayTr.html">Προβολή προσκλήσεων συμμετοχής σε τριμελή</a></li>
+        <li><a href="../statistics/statistics.html">Προβολή στατιστικών</a></li>
+    </ul>
+</nav>
+
+
+  <h2>Προσκλήσεις</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Φοιτητής</th>
+        <th>Τίτλος</th>
+        <th>Ενέργειες</th>
+      </tr>
+    </thead>
+    <tbody id="data"></tbody>
+  </table>
+
+  <!-- Return Button -->
+  <div class="return-container">
+    <button class="btn-return" onclick="window.location.href='../teacher.html'">
+        Επιστροφή στην Αρχική
+    </button>
+  </div>
+</body>
+</html>

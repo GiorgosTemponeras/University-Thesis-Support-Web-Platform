@@ -1,0 +1,508 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #001f3f;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+
+h1 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+
+#UploadForm {
+    background-color: #c0c0c0; 
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 40px;
+}
+
+#UploadForm label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #001f3f; 
+}
+
+#UploadForm input[type="text"],
+#UploadForm textarea,
+#UploadForm input[type="file"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 2px solid #999;
+    border-radius: 8px;
+    background-color: #e0e0e0; 
+    color: #001f3f; 
+    transition: all 0.3s ease;
+}
+
+#UploadForm input[type="text"]:focus,
+#UploadForm textarea:focus,
+#UploadForm input[type="file"]:focus {
+    border-color: #B8860B; 
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(184,134,11,0.2);
+}
+
+#UploadForm textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Form buttons */
+#UploadForm button {
+    width: 100%;
+    padding: 14px;
+    background-color: #B8860B; 
+    border: none;
+    border-radius: 8px;
+    color: #001f3f;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+#UploadForm button:hover {
+    background-color: #A57500; 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(184,134,11,0.4);
+}
+
+/* ----------- Table styling ----------- */
+table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse:collapse;
+    border-spacing: 0;
+    margin-bottom: 20px;
+    background-color: #c0c0c0; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+table th {
+    background-color: #e0e0e0; 
+    color: #001f3f; 
+    font-weight: 600;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 2px solid #999;
+}
+
+table td {
+    padding: 12px 14px;
+    text-align: center;
+    color: #001f3f;
+    font-size: 14px;
+    border-bottom: 1px solid #999;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #d4d4d4;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #c0c0c0;
+}
+
+table tbody tr:hover {
+    background-color: #B8860B; 
+    color: #001f3f;
+    transform: scale(1.01);
+}
+
+/* Buttons inside table rows */
+button.edit-btn {
+    background-color:#001f3f; 
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button.edit-btn:hover {
+    background-color: #003366; 
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+button.delete-btn {
+    background-color:#B8860B; 
+    color: #001f3f;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button.delete-btn:hover {
+    background-color:#A57500; 
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Display button (Load Diplomas) */
+button#loadBtn {
+    background-color:#B8860B; 
+    color: #001f3f;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+button#loadBtn:hover {
+    background-color: #c0c0c0; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Back to home button */
+button.back-btn {
+    background-color:#B8860B; 
+    color: #001f3f;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+button.back-btn:hover {
+    background-color: #c0c0c0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Edit popup */
+#editPopup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#editPopup .popup-content {
+    background-color: #c0c0c0;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+#editPopup label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #001f3f;
+}
+
+#editPopup input[type="text"],
+#editPopup textarea,
+#editPopup input[type="file"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 5px;
+    border: 2px solid #999;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    color: #001f3f;
+    transition: all 0.3s ease;
+}
+
+#editPopup input[type="text"]:focus,
+#editPopup textarea:focus,
+#editPopup input[type="file"]:focus {
+    border-color: #B8860B;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(184,134,11,0.2);
+}
+
+#editPopup textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+#editPopup button.save-btn {
+    background-color: #001f3f;
+    color:#fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#editPopup button.save-btn:hover {
+    background-color:#003366;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#editPopup button.cancel-btn {
+    background-color:#B8860B;
+    color: #001f3f;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#editPopup button.cancel-btn:hover {
+    background-color: #A57500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Top Bar (Professional Style) */
+.top-bar {
+    background-color:#0D1B2A; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    z-index: 1002;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.menu-btn {
+    font-size: 22px;
+    color: #e0e0e0; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.menu-btn:hover {
+    transform: scale(1.2);
+    color: #B8860B; 
+}
+
+/* Profile container */
+.profile-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.profile-pic {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    object-fit: cover;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1);
+    border-color: #B8860B;
+}
+
+/* Dropdown menu */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background-color: #c0c0c0;
+    border: 1px solid #999;
+    border-radius: 6px;
+    list-style: none;
+    padding: 6px 0;
+    margin: 0;
+    min-width: 150px;
+    z-index: 1003;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown li a {
+    color: #001f3f;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.dropdown li:hover {
+    background-color: #d4d4d4;
+}
+
+.dropdown li a:hover {
+    color: #B8860B;
+}
+
+.menu-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+.dropdown li a:hover .menu-icon {
+    filter: brightness(0.8);
+}
+
+/* Sidebar navbar */
+.navbar {
+    position: fixed;
+    top: 40px;
+    left: -220px;
+    width: 220px;
+    height: calc(100vh - 40px);
+    background-color: rgba(192,192,192,0.9); 
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.3);
+    z-index: 2000;
+    transition: left 0.3s ease;
+}
+
+.navbar.active {
+    left: 0;
+}
+
+.navbar ul {
+    list-style: none;
+    width: 100%;
+}
+
+.navbar li {
+    width: 100%;
+}
+
+.navbar a {
+    display: block;
+    color: #001f3f;
+    text-decoration: none;
+    padding: 15px 20px;
+    width: 100%;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a:focus {
+    background-color: #e0e0e0;
+    transform: translateX(5px);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    outline: none;
+}
+
+.navbar a.active {
+    background-color: #e0e0e0;
+    font-weight: 600;
+}
+
+/* ============================= */
+/* Responsive Design             */
+/* ============================= */
+@media (max-width: 768px) {
+  .navbar {
+    width: 30%;
+    left: -100%;
+  }
+  .navbar.active {
+    left: 0;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bar {
+    padding: 0 10px;
+  }
+  .profile-pic {
+    width: 28px;
+    height: 28px;
+  }
+  .menu-btn {
+    font-size: 20px;
+  }
+  #UploadForm {
+    padding: 20px;
+  }
+  #UploadForm button {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  #editPopup .popup-content {
+    padding: 20px;
+  }
+  #editPopup .popup-content form div {
+    flex-direction: column;
+    gap: 10px;
+  }
+  #editPopup button {
+    width: 100%;
+  }
+  .back-btn {
+    width: 100%;
+  }
+}

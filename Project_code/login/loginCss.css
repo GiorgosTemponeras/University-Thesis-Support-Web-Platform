@@ -1,0 +1,110 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+    background-color: #001f3f; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+}
+
+
+#container {
+    max-width: 400px;
+    width: 100%;
+    background-color: #c0c0c0;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+
+.form-title {
+    text-align: center;
+    color: #001f3f; 
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+
+label {
+    font-weight: 600;
+    color: #001f3f; 
+    font-size: 15px;
+}
+
+
+select, input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #999;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #e0e0e0; 
+    color: #001f3f; 
+    transition: all 0.3s ease;
+    margin-top: 4px;
+}
+
+
+select:focus, input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #B8860B; 
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(184,134,11,0.3);
+}
+
+
+select option {
+    background-color: #e0e0e0; 
+    color: #001f3f; 
+    padding: 6px 10px;
+}
+
+select option:hover {
+    background-color: #B8860B; 
+    color: #fff; 
+}
+
+
+input[type="submit"] {
+    background-color: #B8860B; 
+    color: #001f3f; 
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(184,134,11,0.4);
+    background-color: darkgoldenrod;
+}
+
+

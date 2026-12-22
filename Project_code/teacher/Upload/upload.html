@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload PDFs</title>
+<link rel="stylesheet" href="UploadCss.css">
+<script src="UploadJS.js" defer></script>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <!-- Left side: menu button -->
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">
+    &#9776;
+  </button>
+
+  <!-- Right side: profile dropdown -->
+  <div class="profile-container" id="profile-menu">
+    <img src="../../Eikones kai icons/profile_icon.jpg" alt="Profile" class="profile-pic">
+    <ul class="dropdown" id="dropdown-menu">
+      <li>
+        <a href="../../login/login.html">
+          <img src="../../Eikones kai icons/logout_icon.png" alt="Logout" class="menu-icon">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Sidebar navbar -->
+<nav class="navbar">
+  
+    <ul>
+        <li><a href="../teacher.html" class="active">Αρχική</a></li>
+        <li><a href="../Upload/Upload.html">Προβολή και Δημιουργία θεμάτων προς ανάθεση</a></li>
+        <li><a href="../anathesi/anathesi.html">Αρχική ανάθεση θέματος σε φοιτητή</a></li>
+        <li><a href="../displayD/displayD.html">Προβολή λίστας διπλωματικών</a></li>
+        <li><a href="../displayTr/displayTr.html">Προβολή προσκλήσεων συμμετοχής σε τριμελή</a></li>
+        <li><a href="../statistics/statistics.html">Προβολή στατιστικών</a></li>
+    </ul>
+</nav>
+    </ul>
+</nav>
+
+
+<h1>Upload PDF</h1>
+
+<form id="UploadForm" enctype="multipart/form-data">
+    <label for="title">Title:</label><br>
+    <input type="text" id="title" name="title" required><br>
+
+    <label for="description">Description:</label><br>
+    <textarea id="description" name="description" required></textarea><br>
+
+    <label for="pdf">PDF File:</label><br>
+    <input type="file" id="pdf" name="pdf" accept="application/pdf" required><br><br>
+
+    <button type="submit">Ανάρτησε</button>
+</form>
+
+<hr>
+
+<button id="loadBtn" type="button">Display Diplomas</button><br><br>
+
+<div id="diplomasContainer" style="display:none;">
+    <table border="1" id="filesTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Filename</th>
+                <th>Καθηγητής</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Edit Popup -->
+<div id="editPopup" style="display:none;">
+    <div class="popup-content">
+        <h2>Edit Record</h2>
+        <form id="editForm" enctype="multipart/form-data">
+            <input type="hidden" id="editId" name="id">
+
+            <label for="editTitle">Title:</label>
+            <input type="text" id="editTitle" name="title" required>
+
+            <label for="editDescription">Description:</label>
+            <textarea id="editDescription" name="description" required></textarea>
+
+            <label for="editPdf">Upload PDF (optional):</label>
+            <input type="file" id="editPdf" name="pdf" accept="application/pdf">
+
+            <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" onclick="closePopup()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<br>
+<a href="../teacher.html"><button type="button" class="back-btn">Πίσω στην αρχική</button></a>
+
+</body>
+</html>
+
+

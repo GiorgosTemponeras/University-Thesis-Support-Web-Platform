@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="diaxeirisiCSS.css">
+    <script src="diaxeirisiJS.js" defer></script>
+</head>
+<body>
+
+    
+    <h1>Διαχείριση Διπλωματικής</h1>
+
+    <!-- Hidden or visible display of thema_id -->
+    <p id="themaDisplay"></p>
+
+    <div id="buttonContainer" style="margin-top: 20px;"></div>
+
+    <!-- Optional container for dynamic content -->
+    <div id="editContainer"></div>
+
+    <!-- Popup Καταχώρηση βαθμού -->
+<div id="gradePopup" class="popup" style="display:none;">
+    <div class="popupContent">
+        <h3>Καταχώρηση Βαθμού</h3>
+
+        <label>Ποιότητα ΔΕ (0-10):</label><br>
+        <input type="number" id="gradeGoal" step="0.01" min="0" max="10"><br><br>
+
+        <label>Χρονικό διάστημα εκπόνησης (0-10):</label><br>
+        <input type="number" id="gradeTime" step="0.01" min="0" max="10"><br><br>
+
+        <label>Ποιότητα και πληρότητα κειμένου (0-10):</label><br>
+        <input type="number" id="gradeQuality" step="0.01" min="0" max="10"><br><br>
+
+        <label>Συνολική εικόνα (0-10):</label><br>
+        <input type="number" id="gradeOverall" step="0.01" min="0" max="10"><br><br>
+
+        <button id="submitGrade">Υποβολή</button>
+        <button id="closeGradePopup">Κλείσιμο</button>
+    </div>
+</div>
+
+<!-- Popup Προβολή βαθμών -->
+<div id="viewGradesPopup" class="popup" style="display:none;">
+    <div class="popupContent">
+        <h3>Βαθμοί Τριμελούς</h3>
+        <div id="gradesContainer"></div>
+        <button id="closeViewGradesPopup">Κλείσιμο</button>
+    </div>
+</div>
+
+
+
+    <button onclick="window.history.back()">Επιστροφή</button>
+</body>
+</html>

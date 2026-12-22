@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Διπλωματικές - Προβολή</title>
+<link rel="stylesheet" href="displayDcss.css">
+<script type="module" src="./Generate_practiko.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@0.0.3/dist/fontkit.umd.min.js"></script>
+<script type="module" src="displayDjs.js" defer></script>
+
+
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <!-- Left side: menu button -->
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">
+    &#9776;
+  </button>
+
+  <!-- Right side: profile dropdown -->
+  <div class="profile-container" id="profile-menu">
+    <img src="../../Eikones kai icons/profile_icon.jpg" alt="Profile" class="profile-pic">
+    <ul class="dropdown" id="dropdown-menu">
+      <li>
+        <a href="../../login/login.html">
+          <img src="../../Eikones kai icons/logout_icon.png" alt="Logout" class="menu-icon">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Sidebar navbar -->
+<nav class="navbar">
+    <ul>
+        <li><a href="../teacher.html" class="active">Αρχική</a></li>
+        <li><a href="../Upload/Upload.html">Προβολή και Δημιουργία θεμάτων προς ανάθεση</a></li>
+        <li><a href="../anathesi/anathesi.html">Αρχική ανάθεση θέματος σε φοιτητή</a></li>
+        <li><a href="../displayD/displayD.html">Προβολή λίστας διπλωματικών</a></li>
+        <li><a href="../displayTr/displayTr.html">Προβολή προσκλήσεων συμμετοχής σε τριμελή</a></li>
+        <li><a href="../statistics/statistics.html">Προβολή στατιστικών</a></li>
+    </ul>
+</nav>
+
+
+<h1>Διπλωματικές</h1>
+
+<!-- Filters -->
+<div class="filters">
+    <label for="statusFilter">Φίλτρο Status:</label>
+    <select id="statusFilter">
+        <option value="">Όλα</option>
+        <option value="ypo_anathesi">Υπό Ανάθεση</option>
+        <option value="energi">Ενεργή</option>
+        <option value="ypo_ejetash">Υπό Εξέταση</option>
+        <option value="peratomeni">Περατωμένη</option>
+        <option value="akyromeni">Ακυρωμένη</option>
+    </select>
+
+    <label for="roleFilter">Φίλτρο Ρόλου:</label>
+    <select id="roleFilter">
+        <option value="">Όλοι</option>
+        <option value="epivlepwn">Επιβλέπων</option>
+        <option value="trimelous">Μέλος Τριμελούς</option>
+    </select>
+
+    <button onclick="loadThemata()">Φίλτρα</button>
+</div>
+
+<!-- Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Τίτλος</th>
+            <th>Φοιτητής AM</th>
+            <th>Δράση</th>
+        </tr>
+    </thead>
+    <tbody id="themataData"></tbody>
+</table>
+
+<!-- Export Buttons -->
+<div class="export-buttons">
+    <button id="exportCSV">Εξαγωγή CSV</button>
+    <button id="exportJSON">Εξαγωγή JSON</button>
+</div>
+
+<!-- Info Popup -->
+<div id="infoPopup">
+    <h3>Πληροφορίες Διπλωματικής</h3>
+    <div id="infoContent"></div>
+    <button onclick="closeInfoPopup()">Κλείσιμο</button>
+</div>
+
+<!-- Links Popup -->
+<div id="linksPopup">
+    <h3>Σύνδεσμοι Διπλωματικής</h3>
+    <div id="linksContent"></div>
+    <button onclick="closeLinksPopup()">Κλείσιμο</button>
+</div>
+
+<!-- Return Button -->
+<div class="return-container">
+    <button class="btn-return" onclick="window.location.href='../teacher.html'">
+        Επιστροφή στην Αρχική
+    </button>
+</div>
+
+<div id="overlay"></div>
+</body>
+</html>
+
+
+
